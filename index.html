@@ -4,7 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TextPulse AI — Detektor Konten AI &amp; Analisis Pola Linguistik</title>
+  <meta name="description" content="Deteksi pola penulisan AI vs manusia secara gratis dan instan. Mendukung tempel teks langsung maupun unggah dokumen .PDF, .DOCX, .TXT, dan .MD." />
   
+  <!-- Google AdSense Verification & Auto Ads -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4713729311635056"
+       crossorigin="anonymous"></script>
+
   <!-- Tailwind CSS & Konfigurasi -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -33,16 +38,8 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
-  <!-- =====================================================================
-       TEMPAT SCRIPT UTAMA JARINGAN IKLAN (Contoh: Google AdSense / Adsterra)
-       Tempelkan kode <script async src="..."> dari akun iklan Anda di bawah ini:
-  ====================================================================== -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4713729311635056"
-     crossorigin="anonymous"></script>
-  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXX" crossorigin="anonymous"></script> -->
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col pb-20">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
   <!-- Navbar -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800">
@@ -72,21 +69,8 @@
     </div>
   </header>
 
-  <!-- SLOT IKLAN 1: TOP LEADERBOARD BANNER (728x90 / Responsif) -->
-  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-    <div class="w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-3 flex flex-col items-center justify-center text-center min-h-[90px]">
-      <span class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">Iklan / Sponsor</span>
-      <div id="ad-slot-top" class="w-full max-w-[728px] flex items-center justify-between gap-4 px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-950/50 dark:to-purple-950/50 border border-indigo-100 dark:border-indigo-900/60">
-        <div class="text-left">
-          <p class="text-xs font-bold text-indigo-900 dark:text-indigo-200">Ruang Iklan Banner Utama (728×90)</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">Fitur Iklan Akan Segera tersedia</p>
-        </div>
-        <a href="#pasang-iklan" onclick="alert('Ganti konten blok #ad-slot-top di index.html dengan kode iklan Anda.')" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">
-          Info Slot
-        </a>
-      </div>
-    </div>
-  </div>
+  <!-- SLOT IKLAN 1: TOP LEADERBOARD (Tempel unit <ins class="adsbygoogle"> di dalam #ad-slot-top setelah disetujui) -->
+  <div id="ad-slot-top" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 empty:hidden"></div>
 
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -187,20 +171,8 @@
           </div>
         </div>
 
-        <!-- SLOT IKLAN 2: IN-FEED BANNER DI BAWAH EDITOR -->
-        <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 text-center">
-          <span class="text-[10px] uppercase tracking-widest text-slate-400 block mb-2">Rekomendasi Sponsor</span>
-          <div id="ad-slot-infeed" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
-            <div>
-              <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 mb-1">NATIVE AD SLOT</span>
-              <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">Slot Iklan Artikel / Native Banner</h4>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">Fitur Iklan Akan Segera tersedi</p>
-            </div>
-            <button onclick="alert('Ganti konten #ad-slot-infeed dengan script iklan native Anda.')" class="shrink-0 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">
-              Pasang Kode
-            </button>
-          </div>
-        </div>
+        <!-- SLOT IKLAN 2: IN-FEED BANNER -->
+        <div id="ad-slot-infeed" class="empty:hidden"></div>
       </section>
 
       <!-- Right Column: Results Dashboard & Sidebar Ad -->
@@ -297,41 +269,22 @@
         </div>
 
         <!-- SLOT IKLAN 3: SIDEBAR RECTANGLE (300x250 / 336x280) -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-4 flex flex-col items-center justify-center text-center">
-          <span class="text-[10px] uppercase tracking-widest text-slate-400 mb-2">Iklan Sidebar</span>
-          <div id="ad-slot-sidebar" class="w-full max-w-[336px] min-h-[250px] rounded-xl bg-gradient-to-br from-slate-100 to-slate-200/70 dark:from-slate-800 dark:to-slate-800/40 flex flex-col items-center justify-center p-5 border border-slate-200 dark:border-slate-700">
-            <div class="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
-              <i data-lucide="megaphone" class="w-5 h-5"></i>
-            </div>
-            <p class="text-xs font-bold text-slate-800 dark:text-slate-100 mb-1">Slot Iklan Kotak (300×250)</p>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed mb-3">
-              Fitur Iklan Akan Segera tersedi <code>#ad-slot-sidebar</code>.
-            </p>
-            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-white dark:bg-slate-900 text-slate-500 border border-slate-200 dark:border-slate-700">
-              300×250 / 336×280 px
-            </span>
-          </div>
-        </div>
+        <div id="ad-slot-sidebar" class="empty:hidden"></div>
       </section>
 
     </div>
   </main>
 
-  <!-- SLOT IKLAN 4: STICKY BOTTOM ANCHOR BANNER -->
-  <div id="stickyBottomAd" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-lg">
-    <div class="max-w-5xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 overflow-hidden">
-        <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Ad</span>
-        <div id="ad-slot-bottom" class="text-xs truncate">
-          <span class="font-semibold text-slate-800 dark:text-slate-100">Slot Sticky Anchor Banner (728×90 / 320×50)</span>
-          <span class="text-slate-500 dark:text-slate-400 hidden sm:inline">Fitur Iklan Akan Segera tersedi.</span>
-        </div>
-      </div>
-      <button onclick="document.getElementById('stickyBottomAd').remove()" aria-label="Tutup Iklan" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <p>&copy; 2026 TextPulse AI. Seluruh pemrosesan dokumen berlangsung aman di browser Anda.</p>
+      <p>Mendukung format .PDF, .DOCX, .TXT, &amp; .MD</p>
     </div>
-  </div>
+  </footer>
+
+  <!-- SLOT IKLAN 4: STICKY BOTTOM ANCHOR BANNER -->
+  <div id="ad-slot-bottom" class="empty:hidden"></div>
 
   <!-- Modal Pengaturan API Key -->
   <div id="apiModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
