@@ -6,9 +6,12 @@
   <title>Detektor Konten AI — Analisis Orisinalitas & Pola Linguistik</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Library untuk membaca file DOCX dan PDF langsung di browser -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  
+ <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4713729311635056"
+     crossorigin="anonymous"></script>
+
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -57,7 +60,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col pb-20">
 
   <!-- Navbar -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800">
@@ -87,12 +90,31 @@
     </div>
   </header>
 
+  <!-- =====================================================================
+       SLOT IKLAN 1: TOP LEADERBOARD BANNER (728x90 / Responsif)
+  ====================================================================== -->
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div class="w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-3 flex flex-col items-center justify-center text-center min-h-[90px]">
+      <span class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">Iklan / Sponsor</span>
+      <!-- Ganti bagian di bawah ini dengan kode unit iklan Anda (misal <ins class="adsbygoogle">...) -->
+      <div id="ad-slot-top" class="w-full max-w-[728px] flex items-center justify-between gap-4 px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-950/50 dark:to-purple-950/50 border border-indigo-100 dark:border-indigo-900/60">
+        <div class="text-left">
+          <p class="text-xs font-bold text-indigo-900 dark:text-indigo-200">Ruang Iklan Banner Utama (728×90)</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Pasang kode Google AdSense, Adsterra, atau link afiliasi Anda di sini.</p>
+        </div>
+        <a href="#pasang-iklan" onclick="alert('Ganti href dan konten blok #ad-slot-top di index.html dengan kode iklan Anda.')" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">
+          Info Slot
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
       <!-- Left Column: Editor & Upload -->
-      <section class="lg:col-span-7 flex flex-col gap-4">
+      <section class="lg:col-span-7 flex flex-col gap-5">
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
 
           <!-- Toolbar -->
@@ -111,7 +133,6 @@
             </div>
 
             <div class="flex items-center gap-1.5">
-              <!-- Tombol Upload File -->
               <input type="file" id="fileInput" accept=".txt,.md,.csv,.docx,.pdf" class="hidden" />
               <button onclick="document.getElementById('fileInput').click()" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition">
                 <i data-lucide="upload" class="w-3.5 h-3.5"></i>
@@ -128,7 +149,7 @@
             </div>
           </div>
 
-          <!-- File Info Banner (Muncul saat file diunggah) -->
+          <!-- File Info Banner -->
           <div id="fileBanner" class="hidden px-4 py-2.5 bg-indigo-50/90 dark:bg-indigo-950/60 border-b border-indigo-200 dark:border-indigo-800/70 flex items-center justify-between text-xs">
             <div class="flex items-center gap-2 text-indigo-800 dark:text-indigo-200 truncate">
               <i data-lucide="file-text" class="w-4 h-4 shrink-0 text-indigo-600 dark:text-indigo-400"></i>
@@ -144,7 +165,7 @@
           <div id="dropZone" class="relative transition-colors">
             <textarea
               id="inputText"
-              rows="13"
+              rows="12"
               placeholder="Tempelkan teks di sini, atau seret &amp; lepas file (.txt, .md, .docx, .pdf) ke area ini untuk mendeteksi pola penulisan AI..."
               class="w-full p-5 bg-transparent resize-y focus:outline-none text-sm sm:text-base leading-relaxed placeholder:text-slate-400 dark:placeholder:text-slate-500"
             ></textarea>
@@ -187,14 +208,25 @@
           </div>
         </div>
 
-        <!-- Supported Format Hint -->
-        <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 px-1">
-          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
-          Dokumen diproses langsung di browser Anda tanpa diunggah ke server pihak ketiga.
-        </p>
+        <!-- =====================================================================
+             SLOT IKLAN 2: IN-FEED BANNER DI BAWAH EDITOR (Responsif)
+        ====================================================================== -->
+        <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 text-center">
+          <span class="text-[10px] uppercase tracking-widest text-slate-400 block mb-2">Rekomendasi Sponsor</span>
+          <div id="ad-slot-infeed" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+            <div>
+              <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 mb-1">NATIVE AD SLOT</span>
+              <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">Slot Iklan Artikel / Native Banner</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Cocok untuk iklan native AdSense, MGID, atau promo produk digital.</p>
+            </div>
+            <button onclick="alert('Ganti konten #ad-slot-infeed dengan script iklan native Anda.')" class="shrink-0 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+              Pasang Kode
+            </button>
+          </div>
+        </div>
       </section>
 
-      <!-- Right Column: Results Dashboard -->
+      <!-- Right Column: Results Dashboard & Sidebar Ad -->
       <section class="lg:col-span-5 flex flex-col gap-5">
         <!-- Empty State -->
         <div id="emptyState" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center shadow-sm">
@@ -203,7 +235,7 @@
           </div>
           <h2 class="font-bold text-base mb-1.5">Siap Memindai Dokumen</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm mx-auto">
-            Masukkan minimal 20 kata atau unggah file <strong>.PDF / .DOCX / .TXT</strong>, lalu klik <strong>Analisis Teks</strong> untuk melihat skor probabilitas AI dan sorotan per kalimat.
+            Masukkan minimal 15 kata atau unggah file <strong>.PDF / .DOCX / .TXT</strong>, lalu klik <strong>Analisis Teks</strong> untuk melihat skor probabilitas AI dan sorotan per kalimat.
           </p>
         </div>
 
@@ -286,10 +318,47 @@
             </p>
           </div>
         </div>
+
+        <!-- =====================================================================
+             SLOT IKLAN 3: SIDEBAR RECTANGLE (300x250 / 336x280)
+        ====================================================================== -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-4 flex flex-col items-center justify-center text-center">
+          <span class="text-[10px] uppercase tracking-widest text-slate-400 mb-2">Iklan Sidebar</span>
+          <div id="ad-slot-sidebar" class="w-full max-w-[336px] min-h-[250px] rounded-xl bg-gradient-to-br from-slate-100 to-slate-200/70 dark:from-slate-800 dark:to-slate-800/40 flex flex-col items-center justify-center p-5 border border-slate-200 dark:border-slate-700">
+            <div class="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+              <i data-lucide="megaphone" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs font-bold text-slate-800 dark:text-slate-100 mb-1">Slot Iklan Kotak (300×250)</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed mb-3">
+              Ukuran iklan dengan performa klik (CTR) tertinggi. Tempelkan script iklan display di elemen <code>#ad-slot-sidebar</code>.
+            </p>
+            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-white dark:bg-slate-900 text-slate-500 border border-slate-200 dark:border-slate-700">
+              300×250 / 336×280 px
+            </span>
+          </div>
+        </div>
       </section>
 
     </div>
   </main>
+
+  <!-- =====================================================================
+       SLOT IKLAN 4: STICKY BOTTOM ANCHOR BANNER (Bisa ditutup pengunjung)
+  ====================================================================== -->
+  <div id="stickyBottomAd" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 overflow-hidden">
+        <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">Ad</span>
+        <div id="ad-slot-bottom" class="text-xs truncate">
+          <span class="font-semibold text-slate-800 dark:text-slate-100">Slot Sticky Anchor Banner (728×90 / 320×50)</span>
+          <span class="text-slate-500 dark:text-slate-400 hidden sm:inline"> — Tempel kode iklan sticky footer di sini.</span>
+        </div>
+      </div>
+      <button onclick="document.getElementById('stickyBottomAd').remove()" aria-label="Tutup Iklan" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
 
   <!-- Modal Pengaturan API Key -->
   <div id="apiModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -321,7 +390,6 @@
   </div>
 
   <script>
-    // Inisialisasi ikon & PDF.js worker
     lucide.createIcons();
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -345,8 +413,7 @@
     // API Key Management
     function updateApiStatus() {
       const key = localStorage.getItem('gemini_api_key');
-      const label = document.getElementById('apiStatusLabel');
-      label.textContent = key ? 'Gemini AI Aktif' : 'Mode Lokal';
+      document.getElementById('apiStatusLabel').textContent = key ? 'Gemini AI Aktif' : 'Mode Lokal';
     }
     updateApiStatus();
 
@@ -372,7 +439,7 @@
       toggleApiModal(false);
     }
 
-    // Penghitung kata, karakter, kalimat real-time
+    // Penghitung kata, karakter, kalimat
     function updateStats() {
       const text = inputText.value.trim();
       const words = text ? text.split(/\s+/).length : 0;
@@ -385,14 +452,11 @@
     }
     inputText.addEventListener('input', updateStats);
 
-    // Fitur Upload & Ekstraksi File (.txt, .md, .csv, .docx, .pdf)
+    // Upload & Ekstraksi File
     fileInput.addEventListener('change', (e) => {
-      if (e.target.files.length > 0) {
-        handleFileUpload(e.target.files[0]);
-      }
+      if (e.target.files.length > 0) handleFileUpload(e.target.files[0]);
     });
 
-    // Drag and Drop support
     ['dragenter', 'dragover'].forEach(evt => {
       dropZone.addEventListener(evt, (e) => {
         e.preventDefault();
@@ -408,9 +472,7 @@
     });
 
     dropZone.addEventListener('drop', (e) => {
-      if (e.dataTransfer.files.length > 0) {
-        handleFileUpload(e.dataTransfer.files[0]);
-      }
+      if (e.dataTransfer.files.length > 0) handleFileUpload(e.dataTransfer.files[0]);
     });
 
     async function handleFileUpload(file) {
@@ -423,7 +485,6 @@
 
       try {
         let extractedText = '';
-
         if (['txt', 'md', 'csv'].includes(ext)) {
           extractedText = await file.text();
         } else if (ext === 'docx') {
@@ -437,23 +498,19 @@
           for (let i = 1; i <= pdf.numPages; i++) {
             const page = await pdf.getPage(i);
             const content = await page.getTextContent();
-            const strings = content.items.map(item => item.str);
-            fullText.push(strings.join(' '));
+            fullText.push(content.items.map(item => item.str).join(' '));
           }
           extractedText = fullText.join('\n\n');
         } else {
           alert('Format file tidak didukung. Gunakan file .txt, .md, .docx, atau .pdf.');
-          scanOverlay.classList.add('hidden');
           return;
         }
 
         if (!extractedText.trim()) {
-          alert('File kosong atau teks tidak dapat diekstrak (pastikan PDF bukan hasil scan gambar).');
+          alert('File kosong atau teks tidak dapat diekstrak.');
         } else {
           inputText.value = extractedText.trim();
           updateStats();
-
-          // Tampilkan banner info file
           const sizeKB = (file.size / 1024).toFixed(1);
           document.getElementById('uploadedFileName').textContent = file.name;
           document.getElementById('uploadedFileSize').textContent = `(${sizeKB} KB)`;
@@ -461,7 +518,7 @@
         }
       } catch (err) {
         console.error(err);
-        alert('Gagal membaca file. Pastikan file tidak rusak atau terkunci password.');
+        alert('Gagal membaca file.');
       } finally {
         scanOverlay.classList.add('hidden');
         scanStatus.textContent = 'Memindai struktur kalimat...';
@@ -586,7 +643,6 @@
       };
     }
 
-    // Analisis dengan Gemini API (jika API Key diisi)
     async function runGeminiAnalysis(text, apiKey) {
       const prompt = `Analisis teks berikut untuk mendeteksi kemungkinan ditulis oleh AI vs Manusia. Balas HANYA dalam format JSON valid tanpa markdown dengan struktur:
       {
@@ -611,8 +667,7 @@
 
       if (!response.ok) throw new Error('API request failed');
       const data = await response.json();
-      const rawJson = data.candidates[0].content.parts[0].text;
-      return JSON.parse(rawJson);
+      return JSON.parse(data.candidates[0].content.parts[0].text);
     }
 
     async function analyzeText() {
@@ -632,7 +687,6 @@
       try {
         const apiKey = localStorage.getItem('gemini_api_key');
         let result;
-
         if (apiKey) {
           try {
             result = await runGeminiAnalysis(text, apiKey);
@@ -643,7 +697,6 @@
           await new Promise(r => setTimeout(r, 900));
           result = runLocalAnalysis(text);
         }
-
         renderResults(result);
       } finally {
         scanOverlay.classList.add('hidden');
@@ -666,7 +719,6 @@
       document.getElementById('aiBar').style.width = `${aiScore}%`;
       document.getElementById('humanBar').style.width = `${humanScore}%`;
 
-      // Update Donut Ring
       const circumference = 251.2;
       const offset = circumference - (aiScore / 100) * circumference;
       const ring = document.getElementById('progressRing');
@@ -691,7 +743,6 @@
       document.getElementById('burstinessLabel').textContent = result.burstiness;
       document.getElementById('summaryNotes').textContent = result.summary;
 
-      // Render kalimat dengan sorotan
       const container = document.getElementById('highlightedSentences');
       const reasonBox = document.getElementById('sentenceReasonBox');
       container.innerHTML = '';
